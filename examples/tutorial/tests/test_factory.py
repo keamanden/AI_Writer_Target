@@ -22,3 +22,5 @@ def test_api_hello(client):
     response = client.get("/api/hello")
     assert response.status_code == 200
     assert b"Hello to you!" in response.data
+    assert b"api_hello.css" in response.data
+    assert b"style=" not in response.data

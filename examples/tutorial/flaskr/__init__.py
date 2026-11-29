@@ -2,6 +2,7 @@ import os
 
 from flask import Flask
 from flask import jsonify
+from flask import render_template
 
 
 def create_app(test_config=None):
@@ -34,15 +35,7 @@ def create_app(test_config=None):
 
     @app.route("/api/hello")
     def api_hello():
-        return (
-            "<!doctype html>"
-            "<html>"
-            "<head><title>Hello</title></head>"
-            '<body style="background-color: #00CED1;">'
-            "Hello to you!"
-            "</body>"
-            "</html>"
-        )
+        return render_template("api_hello.html")
 
     # register the database commands
     from . import db

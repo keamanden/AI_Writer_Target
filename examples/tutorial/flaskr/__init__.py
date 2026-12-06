@@ -37,6 +37,10 @@ def create_app(test_config=None):
     def api_hello():
         return render_template("api_hello.html")
 
+    @app.route("/api/muaddib")
+    def api_muaddib():
+        return render_template("api_muaddib.html")
+
     # register the database commands
     from . import db
 

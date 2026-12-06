@@ -24,3 +24,13 @@ def test_api_hello(client):
     assert b"Hello to you!" in response.data
     assert b"api_hello.css" in response.data
     assert b"style=" not in response.data
+
+
+def test_api_muaddib(client):
+    response = client.get("/api/muaddib")
+    assert response.status_code == 200
+    assert "text/html" in response.content_type
+    assert b"MuadDib" in response.data
+    image_url = response.data.decode().split('src="')[1].split('"')[0]
+    with client.get(image_url) as image_response:
+        assert image_response.status_code == 200

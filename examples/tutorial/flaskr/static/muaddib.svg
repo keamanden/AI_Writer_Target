@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">
+  <!-- Desert mouse (MuadDib) in the sand -->
+  <rect width="320" height="220" fill="#e8c88a"/>
+  <ellipse cx="160" cy="200" rx="140" ry="18" fill="#d4a961"/>
+  <ellipse cx="160" cy="170" rx="60" ry="38" fill="#c49a6a"/>
+  <circle cx="120" cy="150" r="30" fill="#c49a6a"/>
+  <circle cx="112" cy="142" r="3" fill="#2b2b2b"/>
+  <circle cx="98" cy="132" r="6" fill="#e8c88a"/>
+  <circle cx="98" cy="132" r="2" fill="#2b2b2b"/>
+  <path d="M138 122 Q150 70 172 82 Q160 100 156 124 Z" fill="#b98a5c"/>
+  <path d="M118 124 Q104 76 88 84 Q102 100 108 128 Z" fill="#b98a5c"/>
+  <path d="M215 165 Q300 140 295 185 Q260 205 212 190 Z" fill="#c49a6a"/>
+  <ellipse cx="196" cy="186" rx="14" ry="9" fill="#b98a5c"/>
+  <path d="M105 200 L115 212 M125 198 L135 212 M145 198 L155 212" stroke="#8a6a42" stroke-width="3" fill="none"/>
+  <path d="M40 60 Q60 50 55 30 M60 70 Q85 62 80 38 M85 78 Q115 72 110 46" stroke="#c9a35e" stroke-width="2" fill="none"/>
+  <circle cx="255" cy="60" r="14" fill="#f4d03f"/>
+</svg>

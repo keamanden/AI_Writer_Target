@@ -44,3 +44,13 @@ def test_ttt(client):
     assert b"ttt.js" in response.data
     assert b'id="board"' in response.data
     assert response.data.count(b'class="cell"') == 9
+
+
+def test_kanban(client):
+    response = client.get("/kanban")
+    assert response.status_code == 200
+    assert "text/html" in response.content_type
+    assert b"kanban.css" in response.data
+    assert b"kanban.js" in response.data
+    assert b"Kanban Board" in response.data
+    assert b'id="board"' in response.data

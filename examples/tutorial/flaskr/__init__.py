@@ -45,6 +45,10 @@ def create_app(test_config=None):
     def ttt():
         return render_template("ttt.html")
 
+    @app.route("/kanban")
+    def kanban():
+        return render_template("kanban.html")
+
     # register the database commands
     from . import db
 

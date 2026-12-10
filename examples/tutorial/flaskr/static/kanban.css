@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+h1 {
+  margin: 0;
+  padding: 10px;
+  background-color: #2f3542;
+  color: #ffffff;
+}
+
+p {
+  margin: 10px;
+}
+
+#add-note {
+  margin: 0 10px 10px;
+  padding: 6px 14px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+#board {
+  position: relative;
+  width: 100vw;
+  height: 70vh;
+  border: 1px solid #cccccc;
+  background-color: #f0f4f8;
+  background-image:
+    linear-gradient(#d8dee9 1px, transparent 1px),
+    linear-gradient(90deg, #d8dee9 1px, transparent 1px);
+  background-size: 40px 40px;
+  overflow: hidden;
+}
+
+.note {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+  color: #333333;
+  font-family: sans-serif;
+}
+
+.note.dragging {
+  cursor: grabbing;
+  box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.note textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  resize: none;
+  padding: 10px;
+  font-family: "Comic Sans MS", "Segoe Print", cursive, sans-serif;
+  font-size: 1em;
+  color: inherit;
+  outline: none;
+}
+
+.note .delete {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  font-size: 0.8em;
+  line-height: 20px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.note .delete:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head>
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='kanban.css') }}">
+</head>
+<body>
+  <h1>Kanban Board</h1>
+  <p>Double-click anywhere on the board to add a note. Drag notes to move them. Notes are saved in your browser.</p>
+  <button id="add-note">New note</button>
+  <div id="board"></div>
+  <script src="{{ url_for('static', filename='kanban.js') }}"></script>
+</body>
+</html>

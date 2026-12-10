@@ -34,3 +34,13 @@ def test_api_muaddib(client):
     image_url = response.data.decode().split('src="')[1].split('"')[0]
     with client.get(image_url) as image_response:
         assert image_response.status_code == 200
+
+
+def test_ttt(client):
+    response = client.get("/ttt")
+    assert response.status_code == 200
+    assert "text/html" in response.content_type
+    assert b"ttt.css" in response.data
+    assert b"ttt.js" in response.data
+    assert b'id="board"' in response.data
+    assert response.data.count(b'class="cell"') == 9

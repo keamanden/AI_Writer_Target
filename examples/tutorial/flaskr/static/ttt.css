@@ -1,0 +1,35 @@
+body {
+  background-color: #f4f0e6;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  grid-gap: 6px;
+  justify-content: center;
+  margin: 1em auto;
+}
+
+.cell {
+  width: 80px;
+  height: 80px;
+  font-size: 2.5em;
+  font-weight: bold;
+  background-color: #ffffff;
+  border: 2px solid #333333;
+  cursor: pointer;
+}
+
+.cell:hover {
+  background-color: #e8e2d0;
+}
+
+.cell.taken {
+  cursor: default;
+}
+
+.cell.win {
+  background-color: #a7d08c;
+}

@@ -34,6 +34,10 @@ function renderNote(note) {
   element.style.top = note.y + "px";
   element.style.backgroundColor = note.color;
 
+  var handle = document.createElement("div");
+  handle.className = "handle";
+  handle.title = "Drag to move";
+
   var text = document.createElement("textarea");
   text.value = note.text;
   text.addEventListener("input", function () {
@@ -51,10 +55,11 @@ function renderNote(note) {
     element.remove();
   });
 
+  element.appendChild(handle);
   element.appendChild(text);
   element.appendChild(del);
   board.appendChild(element);
-  makeDraggable(element, note);
+  makeDraggable(handle, element, note);
 }
 
 function createNote(x, y) {
@@ -74,23 +79,20 @@ function createNote(x, y) {
   }
 }
 
-function makeDraggable(element, note) {
+function makeDraggable(handle, element, note) {
   var startX = 0;
   var startY = 0;
   var startLeft = 0;
   var startTop = 0;
 
-  element.addEventListener("pointerdown", function (event) {
-    if (event.target.tagName === "TEXTAREA" || event.target.tagName === "BUTTON") {
-      return;
-    }
+  handle.addEventListener("pointerdown", function (event) {
     event.preventDefault();
     startX = event.clientX;
     startY = event.clientY;
     startLeft = note.x;
     startTop = note.y;
     element.classList.add("dragging");
-    element.setPointerCapture(event.pointerId);
+    handle.setPointerCapture(event.pointerId);
 
     function onMove(moveEvent) {
       note.x = startLeft + (moveEvent.clientX - startX);
@@ -112,6 +114,9 @@ function makeDraggable(element, note) {
 }
 
 board.addEventListener("dblclick", function (event) {
+  if (event.target.closest(".note")) {
+    return;
+  }
   var rect = board.getBoundingClientRect();
   createNote(event.clientX - rect.left, event.clientY - rect.top);
 });

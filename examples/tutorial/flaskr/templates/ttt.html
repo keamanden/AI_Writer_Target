@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='ttt.css') }}">
+</head>
+<body>
+  <h1>Tic Tac Toe</h1>
+  <p id="status">X's turn</p>
+  <div id="board">
+    <button class="cell" data-index="0" aria-label="cell 1"></button>
+    <button class="cell" data-index="1" aria-label="cell 2"></button>
+    <button class="cell" data-index="2" aria-label="cell 3"></button>
+    <button class="cell" data-index="3" aria-label="cell 4"></button>
+    <button class="cell" data-index="4" aria-label="cell 5"></button>
+    <button class="cell" data-index="5" aria-label="cell 6"></button>
+    <button class="cell" data-index="6" aria-label="cell 7"></button>
+    <button class="cell" data-index="7" aria-label="cell 8"></button>
+    <button class="cell" data-index="8" aria-label="cell 9"></button>
+  </div>
+  <button id="restart">New game</button>
+  <script src="{{ url_for('static', filename='ttt.js') }}"></script>
+</body>
+</html>

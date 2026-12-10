@@ -52,4 +52,5 @@ def test_kanban(client):
     assert "text/html" in response.content_type
     assert b"kanban.css" in response.data
     assert b"kanban.js" in response.data
+    assert b"Kanban Board" in response.data
     assert b'id="board"' in response.data
